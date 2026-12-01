@@ -1,1 +1,2 @@
-р
+aiogram
+aiohttp
