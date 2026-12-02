@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>RENT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">r<i></i></span>
+        <span class="brand-word">rent<b>.</b></span>
+      </div>
+      <div class="top-actions">
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="Сменить тему"></button>
+        <div id="avatar" class="avatar" aria-hidden="true"><span></span><i></i></div>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Разделы">
+      <button type="button" data-tab="home" class="tab on">
+        <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5L20 11v8a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg></span>
+        <span class="tab-label">Главная</span>
+      </button>
+      <button type="button" data-tab="rentals" class="tab">
+        <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
+        <span class="tab-label">Мои аренды</span>
+      </button>
+      <button type="button" data-tab="profile" class="tab">
+        <span class="tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6"/></svg></span>
+        <span class="tab-label">Профиль</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="scrim" id="scrim"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="app.js"></script>
+  <script src="snow.js"></script>
+</body>
+</html>
