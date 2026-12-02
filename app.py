@@ -86,7 +86,7 @@ STATUS_LABEL = {
 }
 KIND_EMOJI = {"number": "📱", "username": "💎", "gift": "🎁"}
 ALLOWED_UPDATES = ["message", "callback_query", "pre_checkout_query"]
-LIVE = "'pending','paid','active'"  # статусы, при которых лот занят
+LIVE = "'paid','active'"  # статусы, при которых лот занят (неоплаченная заявка лот не блокирует)
 
 
 # ---------- БД ----------
@@ -172,8 +172,9 @@ def init_db():
               created_at TEXT NOT NULL DEFAULT (datetime('now')),
               paid_at TEXT
             );
-            -- один лот может быть занят только одной заявкой (защита от гонок)
-            CREATE UNIQUE INDEX IF NOT EXISTS one_live_rental ON rentals(item_id) WHERE status IN ('pending','paid','active');
+            -- оплаченным/активным может быть только один заказ на лот; неоплаченные лот не держат
+            DROP INDEX IF EXISTS one_live_rental;
+            CREATE UNIQUE INDEX IF NOT EXISTS one_paid_rental ON rentals(item_id) WHERE status IN ('paid','active');
             """
         )
         c.commit()
@@ -472,6 +473,8 @@ def create_checkout(user, body):
         if old["method"] == method and old["days"] == days and old["total"] == total and old["pay_url"]:
             return public_rental(old, with_pay=True)
         db_run("UPDATE rentals SET status='canceled' WHERE ref = ? AND status = 'pending'", (old["ref"],))
+    if db_one("SELECT 1 FROM rentals WHERE item_id = ? AND status IN (%s)" % LIVE, (item["id"],)):
+        raise OrderError("Этот лот уже занят")
     ref = "rm_" + secrets.token_hex(10)
     try:
         db_insert(
